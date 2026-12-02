@@ -1,8 +1,3 @@
-import qualified Data.Map.Strict as Map
-import qualified Data.Set as Set
-import qualified Data.Sequence as Seq
-import Data.List (sort, group, transpose,zip)
-import Data.Char (isDigit, digitToInt)
 
 -- Parsing:
 parse :: String -> [String]
