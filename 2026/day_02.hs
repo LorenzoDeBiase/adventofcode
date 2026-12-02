@@ -37,18 +37,17 @@ part1 input = sum [distanzaRobot(daCharAPosizione(a),daCharAPosizione(b))| (a,b)
 contaOccorrenze:: Eq a => a -> [a] -> Int
 contaOccorrenze y xs = length [x | x <-xs, x==y]
  
-modificaInput:: [String]-> String
-modificaInput input = replicate (contaOccorrenze 'r' (head input)) 'r' 
+modificaInput:: [String]-> [String]
+modificaInput input = [ replicate (contaOccorrenze 'r' (head input)) 'r' ++ replicate (contaOccorrenze 'v' (head input)) 'v' ++ replicate (contaOccorrenze 'b' (head input)) 'b' ++ replicate (contaOccorrenze 'g' (head input)) 'g' ++ replicate (contaOccorrenze 'y' (head input)) 'y' ++ replicate (contaOccorrenze 'o' (head input)) 'o']
 
 
 part2 :: [String] -> Int
-part2 _ = 0
+part2  = part1 . modificaInput
 
 -- Main
 main :: IO ()
 main = do
   raw <- readFile "input_02.txt"
   let dati = parse raw
-
   putStrLn $ "Parte 1: " ++ show (part1 dati)
   putStrLn $ "Parte 2: " ++ show (part2 dati)
